@@ -23,7 +23,12 @@ We assume stride $s = 1$ and a padding offset $p = 1$
 == Specialization
 Utilized loop-unrolling
 == Implementation
+We load the whole matrix. At any time during execution, there are two _matrix buffers_. These are the input-side matrix and the output-side matrix respectively. Iterations are done in for loops. The for loop runs `fold` to transform the input-side matrix to the output-side matrix. At the end of the matrix, we run operations to save the output-side matrix to a file, these operations are for debugging purposes and can be ommitted for faster execution when necessary.
 == Evaluation
 For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
+Memory is at 256.3MB. This is because we store two matrix buffers.
 #lab1-eval.table0()
+== Disucssion
+We used to adopt lazy loading of data. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
+For example, does saving results to files matter? Apparently, marshal-then-write the matrix negatively impacts parallelism, compared to writing to ofstream eagerly.
 == Conclusion
