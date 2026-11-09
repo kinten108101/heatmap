@@ -1,4 +1,5 @@
 #import "bk.typ/template.typ": *
+#import "lab1-eval.typ"
 #show: doc.with(
   department: [Computer Science Department],
   course: [Distributed Systems]
@@ -12,7 +13,17 @@
   date: datetime.today()
 )
 == Introduction
-== Foundation
-== Methodology
+Our goals are:
+ - Implement a sequential convolution algorithm that runs correctly for at least 100 iterations.
+ - Implement parallizations of the sequential convolution algorithm
+ - Evaluate to show that the parallized versions are more performant than the sequential version
+== Sequential algorithm
+We assume stride $s = 1$ and a padding offset $p = 1$
+== Parallelization
+== Specialization
+Utilized loop-unrolling
 == Implementation
 == Evaluation
+For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
+#lab1-eval.table0()
+== Conclusion
