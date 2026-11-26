@@ -20,6 +20,7 @@ Our goals are:
 == Sequential algorithm
 We assume stride $s = 1$ and a padding offset $p = 1$
 == Parallelization
+We made a key observation which is that, between slides, the window's input data are never shared, and input data - being a single 3-by-3 square - are never mixed with output data - being a cell; in other words, there's data independence between slides. It is possible to run each slide independently parallel. Synchronization occurs when the output buffer has been filled completely, at which point the buffer will be swapped and the process cycles and continues.
 == Specialization
 Utilized loop-unrolling
 == Implementation
