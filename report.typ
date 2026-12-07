@@ -38,7 +38,7 @@ Utilized loop-unrolling
 
 == Implementation
 
-I built a C++ project, containing these algorithms and some infra for running and testing in the form of a build system. The project can be found at https://github.com/kinten108101/heatmap
+I built a C++ project, containing these algorithms and some infra for running and testing in the form of a build system. The source code is in the archive, or can also be #link("https://github.com/kinten108101/heatmap", text(fill: color.blue)[found online here]).
 
 Besides programming in the C++ programming language, I also used Nix @nix to specify a reproducible development environment. Tools like the GNU C / C++ compiler, the Typst compiler for writing this lab report, etc, are available as Nix packages.
 
@@ -52,7 +52,7 @@ i=1 i=2 i=5
 i=10 i=12 i=15
 i=25 i=50 i=100
 
-The full series of changes was compiled into an animation video which should be bundled in this archive, or can be #link("https://github.com/kinten108101/heatmap/tree/main/heat.mp4")[found online here].
+The full series of changes was compiled into an animation video which should be bundled in this archive, or can be #link("https://github.com/kinten108101/heatmap/tree/main/heat.mp4", text(fill: color.blue)[found online here]).
 
 == Evaluation
 
