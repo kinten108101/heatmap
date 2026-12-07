@@ -24,7 +24,7 @@ I will make three algorithms. Convolution and its two variants.
 
 == Convolution by sliding window
 
-We assume stride $s = 1$ and a padding offset $p = 1$
+For this exercise, we assume stride $s = 1$, a padding offset $p = 1$, and matrix size of 4000-by-4000.
 
 == Parallelization
 
