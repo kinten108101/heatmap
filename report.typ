@@ -12,23 +12,52 @@
   department: [Department of Computer Science]
 )
 == Introduction
+
 Our goals are:
  - Implement a sequential convolution algorithm that runs correctly for at least 100 iterations.
  - Implement parallizations of the sequential convolution algorithm
  - Evaluate to show that the parallized versions are more performant than the sequential version
-== Sequential algorithm
+
+== Methodology
+
+I will make three algorithms. Convolution and its two variants.
+
+== Convolution by sliding window
+
 We assume stride $s = 1$ and a padding offset $p = 1$
+
 == Parallelization
+
 We made a key observation which is that, between slides, the window's input data are never shared, and input data - being a single 3-by-3 square - are never mixed with output data - being a cell; in other words, there's data independence between slides. It is possible to run each slide independently parallel. Synchronization occurs when the output buffer has been filled completely, at which point the buffer will be swapped and the process cycles and continues.
+
 == Specialization
+
 Utilized loop-unrolling
+
 == Implementation
+
+I built a C++ project, containing these algorithms and some infra for running and testing in the form of a build system. The project can be found at https://github.com/kinten108101/heatmap
+
 We load the whole matrix. At any time during execution, there are two _matrix buffers_. These are the input-side matrix and the output-side matrix respectively. Iterations are done in for loops. The for loop runs `fold` to transform the input-side matrix to the output-side matrix. At the end of the matrix, we run operations to save the output-side matrix to a file, these operations are for debugging purposes and can be ommitted for faster execution when necessary.
+
 == Results
+
 For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
+
+i=1 i=2 i=5
+i=10 i=12 i=15
+i=25 i=50 i=100
+
 == Evaluation
-Memory is at 256.3MB. This is because we store two matrix buffers.
+
+Speedup of parallelization. We use two metrics: speedup () and efficiency ().
+
 #lab1-eval.table0()
+
+Memory consumption. Memory is at 256.3MB. This is because we store two matrix buffers.
+
 == Discussion
+
 We used to adopt lazy loading of data. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
+
 For example, does saving results to files matter? Apparently, marshal-then-write the matrix negatively impacts parallelism, compared to writing to $"ofstream"$ eagerly.
