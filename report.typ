@@ -42,6 +42,8 @@ I built a C++ project, containing these algorithms and some infra for running an
 
 Besides programming in the C++ programming language, I also used Typst @typst as a typesetting system / programming language for rendering this report. I used Nix @nix to specify a reproducible development environment. Tools like the GNU C / C++ compiler, the Typst compiler for writing this lab report, etc, are available as Nix packages.
 
+=== Whole processing <whole-processing>
+
 We load the whole matrix. At any time during execution, there are two _matrix buffers_. These are the input-side matrix and the output-side matrix respectively. Iterations are done in for loops. The for loop runs `fold` to transform the input-side matrix to the output-side matrix. At the end of the matrix, we run operations to save the output-side matrix to a file, these operations are for debugging purposes and can be ommitted for faster execution when necessary.
 
 == Results
@@ -66,7 +68,7 @@ Memory consumption. Memory is at a constant 256.3MB. This is because we store tw
 
 == Discussion
 
-We used to adopt lazy loading of data. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
+We used to adopt lazy loading of data, which was different from @whole-processing. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
 
 For example, does saving results to files matter? Apparently, marshal-then-write the matrix negatively impacts parallelism, compared to writing to $"ofstream"$ eagerly
 
