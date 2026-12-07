@@ -13,6 +13,8 @@
   date: datetime.today()
 )
 == Introduction
+Heat distribution is an analysis of 
+
 Our goals are:
  - Implement a sequential convolution algorithm that runs correctly for at least 100 iterations.
  - Implement parallizations of the sequential convolution algorithm
