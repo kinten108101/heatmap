@@ -34,6 +34,8 @@ We made a key observation which is that, between slides, the window's input data
 
 Utilized loop-unrolling
 
+```c #define MAT_SIZE 4000```
+
 == Implementation
 
 I built a C++ project, containing these algorithms and some infra for running and testing in the form of a build system. The project can be found at https://github.com/kinten108101/heatmap
