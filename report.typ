@@ -60,7 +60,7 @@ Speedup of parallelization. We use two metrics: speedup () and efficiency ().
 
 #lab1-eval.table0()
 
-Memory consumption. Memory is at 256.3MB. This is because we store two matrix buffers.
+Memory consumption. Memory is at a constant 256.3MB. This is because we store two matrix buffers.
 
 == Discussion
 
