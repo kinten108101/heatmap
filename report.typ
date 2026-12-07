@@ -3,15 +3,14 @@
 #import "lab1-eval.typ"
 #show: doc.with(
   department: [Computer Science Department],
-  course: [Distributed Systems]
+  course: [Parallel Computing]
 )
 #let lab_1(x) = [Parallel Computing Lab 1:\ #(x.body)]
 #cover(
   lab_1[= Processing a large heat matrix],
-  instructor: [La Quoc Nhat Huan],
+  instructor: [La Quốc Nhựt Huân],
   version: "v1.0",
-  department: [Department of Computer Science],
-  date: datetime.today()
+  department: [Department of Computer Science]
 )
 == Introduction
 Heat distribution is an analysis of 
@@ -20,16 +19,43 @@ Our goals are:
  - Implement a sequential convolution algorithm that runs correctly for at least 100 iterations.
  - Implement parallizations of the sequential convolution algorithm
  - Evaluate to show that the parallized versions are more performant than the sequential version
-== Sequential algorithm
-We assume stride $s = 1$ and a padding offset $p = 1$
+
+== Methodology
+
+I will make three algorithms. Convolution and its two variants.
+
+== Convolution by sliding window
+
+For this exercise, we assume stride $s = 1$, a padding offset $p = 1$, and matrix size of 4000-by-4000. Convolution is run for at least 100 iterations.
+
 == Parallelization
+
+We made a key observation which is that, between slides, the window's input data are never shared, and input data - being a single 3-by-3 square - are never mixed with output data - being a cell; in other words, there's data independence between slides. It is possible to run each slide independently parallel. Synchronization occurs when the output buffer has been filled completely, at which point the buffer will be swapped and the process cycles and continues.
+
 == Specialization
+
 Utilized loop-unrolling
+
+```c #define MAT_SIZE 4000```
+
 == Implementation
-== Evaluation
+
+I built a C++ project, containing these algorithms and some infra for running and testing in the form of a build system. The source code is in the archive, or can also be #link("https://github.com/kinten108101/heatmap", text(fill: color.blue)[found online here]).
+
+Besides programming in the C++ programming language, I also used Typst @typst as a typesetting system / programming language for rendering this report. I used Nix @nix to specify a reproducible development environment. Tools like the GNU C / C++ compiler, the Typst compiler for writing this lab report, etc, are available as Nix packages.
+
+=== Whole processing <whole-processing>
+
+We load the whole matrix. At any time during execution, there are two _matrix buffers_. These are the input-side matrix and the output-side matrix respectively. Iterations are done in for loops. The for loop runs `fold` to transform the input-side matrix to the output-side matrix. At the end of the matrix, we run operations to save the output-side matrix to a file, these operations are for debugging purposes and can be ommitted for faster execution when necessary.
+
+== Results
+
 For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
-#lab1-eval.table0()
-== Conclusion
+
+i=1 i=2 i=5
+i=10 i=12 i=15
+i=25 i=50 i=100
+
 #let colormesh(csvname, id) = {
   let output-test = csv(csvname + "_" + str(id) + ".csv")
   lq.diagram(
@@ -45,3 +71,24 @@ For empirical proofs that the algorithm works, we render the stages of the heat 
 #for i in array.range(0, 6) {
   colormesh("out_heat_matrix", i)
 } 
+
+
+These were parsed as CSVs and rendered using Typst's Lilaq library @typ-lilaq.
+
+The full series of changes was compiled into an animation video which should be bundled in this archive, or can be #link("https://github.com/kinten108101/heatmap/tree/main/heat.mp4", text(fill: color.blue)[found online here]).
+
+== Evaluation
+
+Speedup of parallelization. We use two metrics: speedup () and efficiency ().
+
+#lab1-eval.table0()
+
+Memory consumption. Memory is at a constant 256.3MB. This is because we store two matrix buffers.
+
+== Discussion
+
+We used to adopt lazy loading of data, which was different from @whole-processing. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
+
+For example, does saving results to files matter? Apparently, marshal-then-write the matrix negatively impacts parallelism, compared to writing to $"ofstream"$ eagerly
+
+#bibliography("works.yml")

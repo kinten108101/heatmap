@@ -138,16 +138,11 @@ void vec_copy(
 	}
 }
 
-// NOTE(kinten): we used to adopt lazy loading of data. However, not only was the algorithm complex, but the piecemeal nature would obstruct static scheduling on whole matix.
-// Memory: 256.3MB
-
 //                    ./run    -> 0.403264, 0.422944
 // OMP_NUM_THREADS=4  ./run_p  -> 0.172728, 0.177563
 // OMP_NUM_THREADS=1  ./run_p1 -> 0.296780, 0.283958
 // OMP_NUM_THREADS=4  ./run_p1 -> 0.137074, 0.136749
 // OMP_NUM_THREADS=16 ./run_p1 -> 0.149971, 0.147686
-
-// Does saving results to files matter? Apparently, marshal-then-write the matrix negatively impacts parallelism, compared to writing to ofstream eagerly.
 
 int main() {
 	std::vector<double> buf_a(mat_width*mat_width, std::nan(""));
