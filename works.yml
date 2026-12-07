@@ -2,3 +2,7 @@ typ-lilaq:
   type: web
   title: Advanced data visualization in Typst
   url: https://lilaq.org/
+typst:
+  type: web
+  url: https://typst.app/
+  title: Typst
