@@ -1,3 +1,4 @@
+#import "@preview/lilaq:0.6.0" as lq
 #import "bk.typ/template.typ": *
 #import "lab1-eval.typ"
 #show: doc.with(
@@ -29,3 +30,18 @@ Utilized loop-unrolling
 For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
 #lab1-eval.table0()
 == Conclusion
+#let colormesh(csvname, id) = {
+  let output-test = csv(csvname + "_" + str(id) + ".csv")
+  lq.diagram(
+    width: 2cm, height: 2cm,
+    lq.colormesh(
+      lq.linspace(0, 19, num: 20),
+      lq.linspace(19, 0, num: 20),
+      (x, y) => float(output-test.at(int(x)).at(int(y))),
+      map: (black, white)
+    )
+  )
+}
+#for i in array.range(0, 6) {
+  colormesh("out_heat_matrix", i)
+} 
