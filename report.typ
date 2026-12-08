@@ -13,6 +13,8 @@
   version: "v1.0",
   department: [Department of Computer Science]
 )
+#pagebreak()
+#set page(margin: (x: 5cm, y: 5cm))
 == Introduction
 Heat distribution is an analysis of 
 
