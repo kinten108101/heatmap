@@ -25,15 +25,15 @@ Our goals are:
 
 I will make three algorithms. Convolution and its two variants.
 
-== Convolution by sliding window
+=== Convolution by sliding window
 
 For this exercise, we assume stride $s = 1$, a padding offset $p = 1$, and matrix size of 4000-by-4000. Convolution is run for at least 100 iterations.
 
-== Parallelization
+=== Parallelization
 
 We made a key observation which is that, between slides, the window's input data are never shared, and input data - being a single 3-by-3 square - are never mixed with output data - being a cell; in other words, there's data independence between slides. It is possible to run each slide independently parallel. Synchronization occurs when the output buffer has been filled completely, at which point the buffer will be swapped and the process cycles and continues.
 
-== Specialization
+=== Specialization
 
 Utilized loop-unrolling
 
