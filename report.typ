@@ -76,11 +76,11 @@ The full series of changes was compiled into an animation video which should be 
 
 == Evaluation
 
-Speedup of parallelization. We use three metrics: execution time $T$, speedup $S$, and efficiency $E$. Where $T$ is extracted from recording, $S$ is derived by ratio-ing exeuction times as in $S = T_0 / T_1$ and $E = S / N$ is.
+_Speed-up of parallelization_. We use three metrics: execution time $T$, speedup $S$, and efficiency $E$. Where $T$ is extracted from recording, $S$ is derived by ratio-ing exeuction times as in $S = T_0 / T_1$ and $E = S / N$ is.
 
 #eval.table0()
 
-Memory consumption. Memory is at a constant 256.3MB. This is because we store two matrix buffers.
+_Memory consumption_. While I don't have a formal strategy to evaluate memory efficiency, it is still worth noting that, due to the implementation of @whole-processing, memory is kept at a constant 256.3MB. This is because I store two matrix buffers and keep reusing them.
 
 == Discussion
 
