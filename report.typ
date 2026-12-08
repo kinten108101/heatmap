@@ -53,10 +53,6 @@ We load the whole matrix. At any time during execution, there are two _matrix bu
 
 For empirical proofs that the algorithm works, we render the stages of the heat matrix into frames, as can be seen in XXX.
 
-i=1 i=2 i=5
-i=10 i=12 i=15
-i=25 i=50 i=100
-
 #let colormesh(csvname, id) = {
   let output-test = csv(csvname + "_" + str(id) + ".csv")
   lq.diagram(
@@ -69,7 +65,12 @@ i=25 i=50 i=100
     )
   )
 }
-#for i in array.range(0, 6) {
+
+#for i in (
+    0,  2,  5,
+    10, 12, 15,
+    25, 50, 100
+) {
   colormesh("out_heat_matrix", i)
 } 
 
