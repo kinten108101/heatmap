@@ -5,6 +5,7 @@
   department: [Computer Science Department],
   course: [Parallel Computing]
 )
+#set heading(numbering: "I.1.")
 #let lab_1(x) = [Parallel Computing Lab 1:\ #(x.body)]
 #cover(
   lab_1[= Processing a large heat matrix],

@@ -6,3 +6,7 @@ typst:
   type: web
   url: https://typst.app/
   title: Typst
+nix:
+  type: web
+  url: https://nix.dev/manual/nix/2.35/
+  title: Nix 3.35.6 Reference Manual
