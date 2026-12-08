@@ -73,8 +73,7 @@ i=25 i=50 i=100
   colormesh("out_heat_matrix", i)
 } 
 
-
-These were parsed as CSVs and rendered using Typst's Lilaq library @typ-lilaq.
+_Infrastructure for conducting evaluation_. Using Typst has enabled me to generate images in document. These were parsed from CSVs and rendered using Typst's Lilaq library @typ-lilaq.
 
 The full series of changes was compiled into an animation video which should be bundled in this archive, or can be #link("https://github.com/kinten108101/heatmap/tree/main/heat.mp4", text(fill: color.blue)[found online here]).
 
