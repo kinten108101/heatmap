@@ -1,6 +1,6 @@
 #import "@preview/lilaq:0.6.0" as lq
 #import "bk.typ/template.typ": *
-#import "lab1-eval.typ"
+#import "lab1-eval.typ" as eval
 #show: doc.with(
   department: [Computer Science Department],
   course: [Parallel Computing]
@@ -84,7 +84,7 @@ The full series of changes was compiled into an animation video which should be 
 
 Speedup of parallelization. We use three metrics: execution time $T$, speedup $S$, and efficiency $E$. Where $T$ is extracted from recording, $S$ is derived by ratio-ing exeuction times as in $S = T_0 / T_1$ and $E$ is.
 
-#lab1-eval.table0()
+#eval.table0()
 
 Memory consumption. Memory is at a constant 256.3MB. This is because we store two matrix buffers.
 
