@@ -5,7 +5,7 @@
 ) = {
 	set page(
 		paper: "a4",
-		numbering: "1",
+		numbering: "1. ",
 		margin: (
 			x: 2.5cm,
 			bottom: 2.2cm,
@@ -26,18 +26,19 @@
 			if counter(page).get().first() > 1 [
 				#h(1fr) Page #counter(page).get().first()
 			] else [
-				#align(center)[#counter(page).get().first()]
+				// #align(center)[#counter(page).get().first()]
 			]
 		}
 	)
 	set par(justify: true)
 	set text(size: 11pt, font: "New Computer Modern")
-	// show heading: it => [
+  
+	show heading: it => [
+		#set text(size: 16pt)
     
-  //   #set text(size: 16pt)
-  //   #it.body
+	  #it
 
-	// ]
+	]
 	set table(
 		inset: (y: 4pt),
 		stroke: 0.5pt
@@ -55,6 +56,8 @@
   date: none,
   version: none,
 	department: none,
+  author: none,
+  authors: none,
 ) = {
 	let supernormalsize(content) = {
 		text(size: 16pt, weight: "extralight", content)
@@ -68,6 +71,7 @@
 
 	set par(justify: false)
 
+  box(width: 100cm, 
   align(center)[
     #v(1.2cm)
     
@@ -93,14 +97,23 @@
       #normalsize([#bold[Instructor:] #instructor])
     ]
 
+    #if author != none [
+      #normalsize([#bold[Author:] #author])
+    ]
+
+    #if authors != none [
+      #normalsize([#bold[Authors:] #authors])
+    ]
+
     #normalsize(
-			if date == none [(Set `date:` here)] else [#date.display("[month repr:long] [day], [year]")]
+			if date != none [#date.display("[month repr:long] [day], [year]")]
 		)
 
     #if version != none [
       #normalsize(bold[Current version: ] + version)
     ]
   ]
+  )
 }
 
 #let cover = cover1
