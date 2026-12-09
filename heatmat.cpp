@@ -6,6 +6,7 @@
 #include <omp.h>
 #define mat_width 4000
 #define pad_int 30.0
+#define kern_size 9
 
 void buf_a__load_from_file(std::ifstream & infile, std::vector<double> & buf_a) {
 	int max_it = mat_width * mat_width;
@@ -117,7 +118,7 @@ double fold_3(
 		for (int j = -1; j <= mat_width - 2; j++) {
 			double sum = 0.0;
 #pragma omp unroll full
-			for (int k = 0; k < 9; k++) {
+			for (int k = 0; k < kern_size; k++) {
 				sum += set(i + k / 3, j + k % 3, kern[k], buf_a);
 			}
 			buf_b[(i+1)*mat_width + j + 1] = sum;
@@ -147,17 +148,25 @@ void vec_copy(
 int main() {
 	std::vector<double> buf_a(mat_width*mat_width, std::nan(""));
 	std::vector<double> buf_b(mat_width*mat_width, std::nan(""));
-	std::ifstream infile("heat_matrix.csv");
+	std::ifstream infile("heat_matrix1.csv");
 	buf_a__load_from_file(infile, buf_a);
-	for (int i = 0; i < 10; i++) {
+	for (int i = 0; i < 101; i++) {
 		double time = fold_3(buf_a, buf_b);
 		std::cout << std::to_string(time) << std::endl;
-		std::string name;
-		name += "out_heat_matrix_";
-		name += std::to_string(i);
-		name += ".csv";
-		std::ofstream outfile(name);
-		buf_a__save_to_file(outfile, buf_b);
+		if (
+				i == 0 || i == 1 || i == 2 ||
+				i == 5 || i == 7 || i == 9 ||
+				i == 10 || i == 12 || i == 15 ||
+				i == 20 || i == 25 || i == 50 ||
+				i == 100
+		) {
+			std::string name;
+			name += "out_heat_matrix_";
+			name += std::to_string(i);
+			name += ".csv";
+			std::ofstream outfile(name);
+			buf_a__save_to_file(outfile, buf_b);
+		}
 		vec_copy(buf_a, buf_b);
 	}
 }
