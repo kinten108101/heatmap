@@ -71,6 +71,7 @@
 
 	set par(justify: false)
 
+  place(center+top, scope: "parent", float: true,
   box(width: 100cm, 
   align(center)[
     #v(1.2cm)
@@ -113,6 +114,7 @@
       #normalsize(bold[Current version: ] + version)
     ]
   ]
+  )
   )
 }
 
