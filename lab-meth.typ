@@ -15,17 +15,16 @@
     ( 9,10,11,12,),
     (13,14,15,16,),
   ))
-  let layer1 = 3
-  let layer2 = 6
+  let layer1 = 4
+  let layer2 = 7.2
   let kernel_matrix = make_mat((
     ( 17,-18,1),
     (-19, 20,2),
     ( 5,  7, 9),
   ), z: layer1)
   let result_matrix = make_mat((
-    ( 1*17 - 2*18 - 5*19 + 6*20,none,none,), // lol
-    (none,none,none,),
-    (none,none,none,),
+    ( 1*17 - 2*18 - 5*19 + 6*20,none,), // lol
+    (none,none,),
   ), z: layer2)
   let kernel_lines = (
     make_line((0,0,0),(0,0,layer1),),
@@ -40,23 +39,27 @@
     make_line((0,3,layer1),(0,1,layer2),),
   )
   let base_styling = (
-    line: (stroke: (paint: rgb("#69cc69"), thickness: 1pt), fill: rgb("#ccffcccc"),),
-    text: (fill: rgb("#42cc42"),)
+    line: (stroke: (paint: rgb("#cccccc"), thickness: 1pt), fill: rgb("#ffffff")),
+    text: (fill: rgb("#000"))
+  )
+  let highlight_styling = (
+    line: (stroke: (paint: rgb("#385723"), thickness: 1pt), fill: rgb("#e2f0d9"),),
+    text: (fill: rgb("#000000dd"),)
   )
   let kernel_styling = (
-    line: (stroke: (paint: rgb("#6969ff"), thickness: 1pt), fill: rgb("#ccccffcc"),),
-    text: (fill: rgb("#4242ff"),)
+    line: (stroke: (paint: rgb("#c65911"), thickness: 1pt), fill: rgb("#fce4d6"),),
+    text: (fill: rgb("#000000ff"),)
   )
   let kernel_line_styling = (
-    line: (stroke: (paint: rgb("#6969ff"), thickness: 1pt, dash: "dashed"), fill: rgb("#ccccffcc"),),
+    line: (stroke: (paint: rgb("#FF7F0E"), thickness: 1.5pt, dash: "dashed"), fill: rgb("#ccccffcc"),),
     text: ()
   )
   let result_styling = (
-    line: (stroke: (paint: rgb("#cccc00"), thickness: 1pt), fill: rgb("#ffffcccc"),),
-    text: (fill: rgb("#cccc00"),)
+    line: (stroke: (paint: rgb("#000000"), thickness: 1pt), fill: rgb("#f5f5f5"),),
+    text: (fill: rgb("#000000"),)
   )
   let result_line_styling = (
-    line: (stroke: (paint: rgb("#cccc00"), thickness: 1pt, dash: "dashed"),),
+    line: (stroke: (paint: rgb("#a0a0a0"), thickness: 1pt, dash: "dashed"),),
     text: ()
   )
   cetz.canvas({
@@ -68,8 +71,9 @@
           (1,0), (1,1), (1,2),
           (2,0), (2,1), (2,2),
         ),
-        base_styling
+        highlight_styling
       ),
+      default_styling: base_styling
     )
     
     for line in kernel_lines {
